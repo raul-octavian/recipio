@@ -1,7 +1,7 @@
 # Ticket index (in build order)
 
 > Status legend: unmarked = pending · 🚧 in progress · 🔍 in review (PR open) · ✅ merged to main · ⏸️ blocked (reason inline).
-> **Progress:** 0/143 merged · 4 in review · 0 in progress · 9 blocked · 130 pending
+> **Progress:** 0/143 merged · 5 in review · 0 in progress · 9 blocked · 129 pending
 
 Each ticket is one PR: target under 300 lines of handwritten runtime code, hard cap 500 (tests, declarative type/Zod schemas, lockfiles and generated types excluded). Smoke/happy-path tests are written red-first with Vitest; exhaustive edge cases may land in an adjacent follow-up `test:` PR where listed here. Order follows dependencies: every `Depends on` slug appears strictly earlier.
 
@@ -17,7 +17,7 @@ Each ticket is one PR: target under 300 lines of handwritten runtime code, hard 
 5. ⏸️ [observability-and-deployment-07](observability-and-deployment-07.md): Deploy the app to staging on merge — (Blocked: needs Raul to create Cloudflare Workers static-assets staging project with SPA fallback and add CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID to GitHub Actions secrets per docs/runbook.md section 5, then merge to verify live staging deploy)
 6. 🔍 [observability-and-deployment-01](observability-and-deployment-01.md): Sentry wrapper: init, no-op without a DSN, privacy scrubber (code complete; manual Sentry EU org/DSN/alert by Raul per runbook section 4 still needed) — [PR #4](https://github.com/raul-octavian/recipio/pull/4) (code complete; manual Sentry EU org/DSN/alert by Raul per runbook section 4 still needed)
 7. [observability-and-deployment-03](observability-and-deployment-03.md): React error boundary with a friendly fallback
-8. [observability-and-deployment-05](observability-and-deployment-05.md): Protect the free error quota
+8. 🔍 [observability-and-deployment-05](observability-and-deployment-05.md): Protect the free error quota — [PR #7](https://github.com/raul-octavian/recipio/pull/7)
 9. ⏸️ [observability-and-deployment-02](observability-and-deployment-02.md): Sentry in CI: source maps and release tagging — (Blocked: depends on observability-and-deployment-07 (blocked upstream))
 10. ⏸️ [observability-and-deployment-08](observability-and-deployment-08.md): Migrations pipeline — (Blocked: depends on observability-and-deployment-06 (blocked upstream))
 11. [observability-and-deployment-14](observability-and-deployment-14.md): Dependency updates and audit in CI

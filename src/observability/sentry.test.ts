@@ -143,6 +143,7 @@ describe('sentry with a DSN', () => {
       { name: 'Feedback' },
       { name: 'Console' },
       { name: 'BrowserSession' },
+      { name: 'Dedupe' },
     ]
     const integrations = initOptions().integrations
     const result =
@@ -212,5 +213,60 @@ describe('sentry with a DSN', () => {
     expect(serialized).not.toContain('mama-papanasi')
     expect(serialized).not.toContain('Amesteca faina')
     expect(original).toEqual(snapshot)
+  })
+})
+
+describe('sentry quota protection', () => {
+  async function initBeforeSend() {
+    sentryMocks.getEnv.mockReturnValue(withDsnEnv)
+    const { initSentry } = await loadSentryModule()
+    initSentry()
+    const beforeSend = initOptions().beforeSend
+    expect(beforeSend).toBeDefined()
+    if (beforeSend === undefined) throw new Error('beforeSend missing')
+    return beforeSend
+  }
+
+  function messageEvent(message: string): ErrorEvent {
+    return { type: undefined, message } as unknown as ErrorEvent
+  }
+
+  it('drops the 11th identical error event in a session', async () => {
+    const beforeSend = await initBeforeSend()
+    const event = messageEvent('boom')
+
+    const results = Array.from({ length: 11 }, () => beforeSend(event))
+
+    expect(results.filter((result) => result !== null)).toHaveLength(10)
+    expect(results[10]).toBeNull()
+  })
+
+  it('drops network errors, extension noise and errors captured while offline', async () => {
+    const beforeSend = await initBeforeSend()
+
+    expect(beforeSend(messageEvent('Failed to fetch'))).toBeNull()
+    expect(
+      beforeSend({
+        type: undefined,
+        exception: { values: [{ type: 'NetworkError', value: 'NetworkError when attempting to fetch resource.' }] },
+      } as unknown as ErrorEvent),
+    ).toBeNull()
+    expect(beforeSend(messageEvent('Uncaught TypeError at chrome-extension://abcdefghijk/content.js'))).toBeNull()
+
+    const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    try {
+      expect(beforeSend(messageEvent('Ordinary error while offline'))).toBeNull()
+    } finally {
+      onLine.mockRestore()
+    }
+  })
+
+  it('still scrubs events that pass the quota check', async () => {
+    const beforeSend = await initBeforeSend()
+
+    const scrubbed = beforeSend(messageEvent('Save failed for ana.popescu@example.com'))
+
+    expect(scrubbed).not.toBeNull()
+    expect(JSON.stringify(scrubbed)).not.toContain('ana.popescu@example.com')
   })
 })

@@ -2,6 +2,7 @@ import * as Sentry from '@sentry/react'
 import type { ExhaustiveDataCollection } from '@sentry/react'
 import type { RootOptions } from 'react-dom/client'
 import { getEnv } from '../env'
+import { createErrorQuotaFilter, DEFAULT_QUOTA_CONFIG, type QuotaEventLike } from './limit'
 import { scrubEvent } from './scrub'
 
 type InitOptions = NonNullable<Parameters<typeof Sentry.init>[0]>
@@ -29,6 +30,7 @@ export const STRICT_DATA_COLLECTION = {
 
 let initialized = false
 let rootErrorHandler: ReturnType<typeof Sentry.reactErrorHandler> | undefined
+let quotaFilter: ((input: { event: QuotaEventLike; isOnline: boolean }) => boolean) | undefined
 
 /**
  * Starts Sentry error reporting, and only when `SENTRY_DSN` is configured.
@@ -40,6 +42,9 @@ export function initSentry(): void {
   const environment = getEnv()
   if (environment.sentryDsn === undefined) return
 
+  // One filter per session, so the cap counts every captured event exactly once.
+  quotaFilter = createErrorQuotaFilter(DEFAULT_QUOTA_CONFIG)
+
   Sentry.init({
     dsn: environment.sentryDsn,
     environment: environment.mode,
@@ -50,8 +55,17 @@ export function initSentry(): void {
     replaysOnErrorSampleRate: 0,
     sendClientReports: false,
     integrations: (defaults: Integration[]) =>
-      defaults.filter((integration) => !/tracing|replay|feedback|^console$|browsersession/i.test(integration.name)),
-    beforeSend: (event) => scrubEvent(event),
+      // Dedupe is excluded because it already drops consecutive identical errors silently on the wire,
+      // which would hide how many events we really send. Our session cap in limit.ts handles repeat
+      // suppression explicitly instead.
+      defaults.filter((integration) => !/tracing|replay|feedback|^console$|browsersession|^dedupe$/i.test(integration.name)),
+    // Returning null drops the event before the SDK serialises or sends it, and covers global handlers,
+    // React root errors and captureException alike, with exactly one quota count per event.
+    beforeSend: (event) => {
+      const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine !== false
+      if (quotaFilter && quotaFilter({ event, isOnline })) return null
+      return scrubEvent(event)
+    },
   })
   rootErrorHandler = Sentry.reactErrorHandler()
   initialized = true

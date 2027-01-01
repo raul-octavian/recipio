@@ -130,6 +130,26 @@ describe('Sentry real SDK transport over loopback HTTP', () => {
       expect(frames.length).toBeGreaterThan(0)
     }
   })
+
+  it('drops the 11th identical error and network errors on the real HTTP transport', async () => {
+    vi.stubEnv('SENTRY_DSN', `http://public@127.0.0.1:${port}/1`)
+    const { sdk, wrapper } = await loadFreshModules()
+
+    wrapper.initSentry()
+    for (let i = 0; i < 11; i++) wrapper.captureException(new Error('Repeated bug identical message'))
+    expect(await sdk.flush(5000)).toBe(true)
+
+    const events = bodies.flatMap(parseEnvelopeItems).filter((item) => item.type === 'event')
+    expect(events).toHaveLength(10)
+
+    bodies.length = 0
+    wrapper.captureException(new TypeError('Failed to fetch'))
+    await sdk.flush(5000)
+    await new Promise((resolve) => setTimeout(resolve, 200))
+
+    expect(bodies).toHaveLength(0)
+    await sdk.close(1000)
+  })
 })
 
 type TransportEvent = {
