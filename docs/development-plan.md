@@ -36,7 +36,7 @@ src/app/          screens, components, autosave orchestration, browser backup I/
 src/observability/  sentry.ts, scrub.ts, ErrorBoundary.tsx
 src/offline/      service worker and cache
 src/db/           generated Supabase types and the typed mapper layer
-supabase/         config.toml, migrations, seed.sql, functions
+supabase/         config.jsonc, migrations, seed.sql, functions
 tests/db/         Vitest integration tests against local Supabase
 docs/             specs, tickets, plan, adr, runbook, design
 ```
@@ -61,7 +61,7 @@ Setup on the laptop (check the current Supabase CLI docs, commands and config ke
   4. `npx supabase db reset` rebuilds from migrations and seed.
   5. `npx supabase migration new <name>` for each schema change.
   6. `npm run test:db` runs the Vitest database tests against the running local stack.
-  7. `npx supabase gen types typescript --local > src/db/types.ts` after each migration.
+  7. `npm run db:types` (`supabase gen types --lang typescript`, local by default in CLI 3.8.0) writes `src/db/types.ts` after each migration.
 - Secrets: `.env.local` locally (never committed), GitHub Actions secrets and Environments in CI, Supabase function secrets for the AI provider key and the Sentry DSN.
 - `docs/runbook.md` records every manual step (creating the Supabase projects and linking the CLI, the Sentry org/project in the EU region, the Cloudflare Workers project and its secrets, the private R2 backup bucket and its lifecycle rule, rollback and its staging rehearsal, restore from an R2 dump, unpausing a free-tier project).
 

@@ -10,14 +10,14 @@ Depends on: foundation-01
 User B cannot read user A’s profile in a Vitest database test against local Supabase (red before the RLS policy exists).
 
 ## Acceptance criteria
-- [ ] supabase/config.toml committed and Supabase CLI version pinned in package.json
+- [x] supabase/config.jsonc committed (native config format of pinned Supabase CLI 3.8.0) and Supabase CLI version pinned in package.json
 - [ ] First migration: profiles table with RLS enabled; supabase/seed.sql committed
 - [ ] Vitest database tests (`npm run test:db`) run against local Supabase with two signed-in clients and prove RLS
 - [ ] Scripts db:reset, db:types, test:db configured; generated types committed
 - [ ] CI workflow updated so every PR runs Vitest database tests against local Supabase (required and blocking from this ticket onward)
 
 ## Likely files
-- supabase/config.toml
+- supabase/config.jsonc
 - supabase/migrations/
 - supabase/seed.sql
 - src/db/types.ts

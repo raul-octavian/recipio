@@ -10,7 +10,7 @@ Every signed-in user has exactly one profile row, created automatically at sign-
 In a Vitest database test, user B cannot read or update user A's profile.
 
 ## Acceptance criteria
-- [ ] Migration `supabase/migrations/*_profiles.sql` creates `profiles` with `id uuid primary key references auth.users(id) on delete cascade`, `plan text not null default 'personal'`, `recipe_language text not null default 'ro'`, `default_print_multiples numeric[] not null default '{1,1.5,2,3}'` (at most four selected multiples), plus `created_at` and `updated_at`
+- [ ] Migration `supabase/migrations/*_profiles_columns.sql` extends `profiles` (already created by `foundation-03` with `id uuid primary key references auth.users(id) on delete cascade` and `created_at`) by adding `plan text not null default 'personal'`, `recipe_language text not null default 'ro'`, `default_print_multiples numeric[] not null default '{1,1.5,2,3}'` (at most four selected multiples) and `updated_at`
 - [ ] The profile row is created automatically for every new auth user by a trigger on `auth.users` (chosen over a client-side upsert so the row exists even if the first request fails); a Vitest database test proves a fresh sign-up receives its profile with the defaults
 - [ ] RLS is owner-only for select and update (`auth.uid() = id`); Vitest database tests with two signed-in clients prove isolation for both reading and updating
 - [ ] `recipe_language` is used ONLY for imports and AI translation; the app interface itself stays in English from `src/strings/en.ts`
@@ -19,7 +19,7 @@ In a Vitest database test, user B cannot read or update user A's profile.
 - [ ] Vitest component test covers the helper's read and update calls and the exact label text
 
 ## Likely files
-- supabase/migrations/*_profiles.sql
+- supabase/migrations/*_profiles_columns.sql
 - src/db/profile.ts
 - src/db/profile.test.ts
 - tests/db/profiles.test.ts

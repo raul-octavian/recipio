@@ -1,0 +1,4 @@
+-- Local development seed data (runs after migrations on `supabase db reset`).
+-- `public.profiles` references `auth.users`, so deterministic auth users are not seeded via raw SQL
+-- (GoTrue table internals change between Supabase versions). Database tests create isolated users
+-- and profile rows through the Supabase Auth Admin API in their own setup and clean them up afterwards.
