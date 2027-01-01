@@ -10,7 +10,7 @@ Outdated and vulnerable dependencies are flagged automatically in CI.
 Config only: confirm the first dependency update PR runs the full CI pipeline (lint, typecheck, Vitest unit/component tests and Vitest database tests).
 
 ## Acceptance criteria
-- [ ] Dependabot (or Renovate) configured in .github/dependabot.yml for weekly, grouped npm and GitHub Actions updates
+- [x] Dependabot (or Renovate) configured in .github/dependabot.yml for weekly, grouped npm and GitHub Actions updates
 - [ ] npm audit step in .github/workflows/ci.yml fails CI on high-severity vulnerabilities
 - [ ] Updates open as normal PRs that must pass the full CI pipeline (including Vitest tests)
 
