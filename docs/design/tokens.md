@@ -9,7 +9,9 @@ Tokens are named values. Components use token names, never raw colours or pixel 
 Rule: every text and background pair must reach a contrast ratio of at least 4.5 to 1 (tested in Vitest).
 
 ## Type
-Base size 16 px minimum. Step text 18 to 20 px. Serif for titles and section headings, plain sans for everything else. Fonts are bundled with the app so they work offline. A scale of six sizes.
+Base size 16 px minimum. Step text 18 to 20 px. Serif for titles and section headings, plain sans for everything else. Fonts are bundled with the app so they work offline. A scale of sizes from `tokens.json`.
+
+Measured bundle weight (from `design-system-and-app-shell-02`): only Source Serif 4 weights 400/600 and Inter weights 400/500/600 are bundled via `@fontsource`. `vite build` emits 38 woff2 files (~550 KB total on disk across all language subsets), but browsers fetch only matching `unicode-range` subsets (~115 KB latin; ~150 KB latin + latin-ext for Romanian diacritics), with zero external font requests. Touch targets are 44 px minimum on the 4 px spacing grid (`min-h-11` / `min-w-11` = 44 px in Tailwind v4).
 
 ## Space, shape, motion
 - 4 px spacing grid, scale 4, 8, 12, 16, 24, 32, 48.

@@ -12,7 +12,9 @@
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true
   },
   "include": ["src", "tests", "vite.config.ts", "vitest.config.ts", "vitest.db.config.ts"]
 }

@@ -13,7 +13,7 @@ export default defineConfig({
         test: {
           name: 'domain',
           environment: 'node',
-          include: ['src/domain/**/*.test.ts', 'src/env.test.ts'],
+          include: ['src/domain/**/*.test.ts', 'src/env.test.ts', 'src/styles/**/*.test.ts'],
         },
       },
       {

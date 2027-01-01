@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+
+:root {
+  --paper: #FAF6EE;
+  --surface: #FFFFFF;
+  --sunken: #F3EDE1;
+  --ink: #2A241E;
+  --ink-muted: #6A6157;
+  --line: #E4DACB;
+  --accent: #A8402A;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F6E4DD;
+  --note: #FFF3C4;
+  --note-ink: #3A2F10;
+  --note-important: #FFD9C7;
+  --note-important-ink: #4A1A0E;
+  --danger: #B3261E;
+  --success: #2F6B3A;
+  --focus-ring: #1F5FBF;
+}
+
+.dark, [data-theme="dark"] {
+  --paper: #1B1815;
+  --surface: #26221E;
+  --sunken: #15120F;
+  --ink: #F2EBDD;
+  --ink-muted: #B3A898;
+  --line: #3A342D;
+  --accent: #E58B6F;
+  --accent-ink: #1B1815;
+  --accent-soft: #3A2620;
+  --note: #4A3F1C;
+  --note-ink: #F6EBC8;
+  --note-important: #5A2A1C;
+  --note-important-ink: #FFE6DA;
+  --danger: #FF8A80;
+  --success: #7BC68A;
+  --focus-ring: #8DB6FF;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-note: var(--note);
+  --color-note-ink: var(--note-ink);
+  --color-note-important: var(--note-important);
+  --color-note-important-ink: var(--note-important-ink);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-focus-ring: var(--focus-ring);
+
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-none: none;
+  --shadow-raised: 0 1px 2px rgba(42, 36, 30, 0.08), 0 2px 8px rgba(42, 36, 30, 0.06);
+  --shadow-overlay: 0 12px 32px rgba(42, 36, 30, 0.18);
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-step: 18px;
+  --text-step--line-height: 28px;
+  --text-lg: 20px;
+  --text-lg--line-height: 28px;
+  --text-xl: 24px;
+  --text-xl--line-height: 30px;
+  --text-title-page: 28px;
+  --text-title-page--line-height: 34px;
+  --text-title-recipe-phone: 30px;
+  --text-title-recipe-phone--line-height: 36px;
+  --text-title-recipe-desktop: 40px;
+  --text-title-recipe-desktop--line-height: 48px;
+}
+
+@custom-variant dark (&:where(.dark, [data-theme="dark"], .dark *, [data-theme="dark"] *));
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root {
+    --print-paper: #FFFFFF;
+    --print-ink: #000000;
+  }
+  body {
+    background: var(--print-paper);
+    color: var(--print-ink);
+  }
+}
