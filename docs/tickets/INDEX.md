@@ -20,7 +20,7 @@ Each ticket is one PR: target under 300 lines of handwritten runtime code, hard 
 8. 🔍 [observability-and-deployment-05](observability-and-deployment-05.md): Protect the free error quota — [PR #7](https://github.com/raul-octavian/recipio/pull/7)
 9. ⏸️ [observability-and-deployment-02](observability-and-deployment-02.md): Sentry in CI: source maps and release tagging — (Blocked: depends on observability-and-deployment-07 (blocked upstream))
 10. ⏸️ [observability-and-deployment-08](observability-and-deployment-08.md): Migrations pipeline — (Blocked: depends on observability-and-deployment-06 (blocked upstream))
-11. 🔍 [observability-and-deployment-14](observability-and-deployment-14.md): Dependency updates and audit in CI
+11. 🔍 [observability-and-deployment-14](observability-and-deployment-14.md): Dependency updates and audit in CI — [PR #8](https://github.com/raul-octavian/recipio/pull/8)
 
 ## M0c Design system and app shell
 
