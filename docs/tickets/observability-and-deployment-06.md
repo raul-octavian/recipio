@@ -17,7 +17,7 @@ Config and documentation: verify that the first migration applies cleanly to the
 
 ## Likely files
 - docs/runbook.md
-- supabase/config.toml
+- supabase/config.jsonc
 
 ## Estimate
 About 60 lines of docs. Target under 300 lines of handwritten runtime code per PR, hard cap 500 (tests, declarative type/Zod schemas, lockfiles and generated types excluded). Smoke/happy-path tests written red-first with Vitest; exhaustive edge cases land in the adjacent follow-up test ticket where listed in INDEX.md.

@@ -18,14 +18,18 @@ Free Supabase allows two active projects, which is exactly staging + production.
 The only dev database. Check the current Supabase CLI docs; commands and config keys change between versions.
 
 1. Install Docker, Node and Git.
-2. `npm i -D supabase` and pin the version in `package.json`.
-3. `npx supabase init` once, then `npx supabase start`. The status output lists the local API URL, anon and service keys, and the mail catcher (Inbucket/Mailpit) URL used for email-link sign-in tests.
-4. `npx supabase db reset` rebuilds the database from `supabase/migrations` and `supabase/seed.sql`.
+2. `npm i -D -E supabase@3.8.0` (Supabase CLI version pinned exact in `package.json`; CLI 3.x writes `supabase/config.jsonc` — `supabase init --yes` non-interactively; `config.toml` is still supported but `init` defaults to `config.jsonc`).
+3. `npx supabase init --yes` once, then `npx supabase start` (CLI 3.8.0 defaults to local; no `--local` flag). The status output (`npx supabase status -o env` or `-o json`) lists the local API URL, publishable/anon and secret/service-role keys, and the mail catcher (Mailpit) URL used for email-link sign-in tests.
+4. `npm run db:reset` (`supabase db reset --yes`) rebuilds the local database from `supabase/migrations` and `supabase/seed.sql`.
 5. `npx supabase migration new <name>` for each schema change. Migrations are plain SQL in git and are **forward-only**.
-6. `npm run test:db` runs the Vitest database tests against the running local stack (two signed-in clients, proves RLS). These tests also run in CI and are required on every PR from `foundation-03`.
-7. `npx supabase gen types typescript --local > src/db/types.ts` after each migration. Generated types are committed.
+6. `npm run test:db` runs the Vitest database tests against the running local stack (two signed-in clients, proves RLS; global setup reads connection keys from `supabase status -o env` at runtime, no `.env` file needed). These tests also run in CI and are required on every PR from `foundation-03`.
+7. `npm run db:types` (`supabase gen types --lang typescript` run by `scripts/gen-db-types.mjs`, local by default) writes `src/db/types.ts` after each migration. Generated types are committed.
 8. Local secrets go in `.env.local` (never committed, listed in `.gitignore`).
-9. Reset a broken local stack: `npx supabase stop --no-backup`, then `npx supabase start && npx supabase db reset`.
+9. Reset a broken local stack: `npx supabase stop --no-backup` (stops containers and deletes local data volumes), then `npx supabase start && npm run db:reset`.
+10. **Required PR checks on `main`** (manual one-time GitHub setting, recorded per `CLAUDE.md`): set this **only after the `foundation-03` PR has merged to `main`** — setting `db-tests` as required earlier would block PRs opened before this workflow exists (`foundation-01`/`foundation-02`).
+    - Path: repo **Settings → Rules → Rulesets → New ruleset → New branch ruleset**, name `main-ci`, enforcement **Active**, target branch **`main`** (`refs/heads/main` / default branch).
+    - Enable **Require status checks to pass** → add checks **`checks`** and **`db-tests`** (both come from workflow `CI`). Leave **Require branches to be up to date before merging** **off** so stacked PRs merge without forced rebases; GitHub still requires both checks green on every PR from `foundation-03` onward.
+    - Verify: open a PR and confirm merge is blocked while either check is pending or failing. (`observability-and-deployment-08` later extends CI with migration safety checks; update this ruleset if a new blocking job is added.)
 
 ## 2. Staging and production Supabase projects (creation and CLI linking)
 Do this once per environment (`observability-and-deployment-06` for staging, `-09` for production).
