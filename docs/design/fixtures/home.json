@@ -1,0 +1,146 @@
+{
+  "user": {
+    "name": "Veronica",
+    "recipeLanguage": "en"
+  },
+  "categories": [
+    {
+      "name": "Cakes & bakes",
+      "children": [
+        "Holiday",
+        "Everyday"
+      ],
+      "count": 6
+    },
+    {
+      "name": "Soup",
+      "children": [],
+      "count": 3
+    },
+    {
+      "name": "Stew",
+      "children": [],
+      "count": 2
+    },
+    {
+      "name": "Pickle",
+      "children": [],
+      "count": 1
+    },
+    {
+      "name": "Jams",
+      "children": [],
+      "count": 2
+    },
+    {
+      "name": "Breakfast",
+      "children": [],
+      "count": 2
+    }
+  ],
+  "tags": [
+    "romanian",
+    "quick",
+    "yeast",
+    "no-bake",
+    "holiday",
+    "italian",
+    "vegetarian"
+  ],
+  "recipes": [
+    {
+      "id": "r-cozonac",
+      "title": "Walnut cozonac",
+      "category": "Cakes & bakes > Holiday",
+      "tags": [
+        "romanian",
+        "yeast",
+        "holiday"
+      ],
+      "total": "3 h 40 min",
+      "image": "placeholder",
+      "cooks": 3,
+      "score": 4.7,
+      "draftPending": true
+    },
+    {
+      "id": "r-tiramisu",
+      "title": "Tiramisu",
+      "category": "Cakes & bakes",
+      "tags": [
+        "italian",
+        "no-bake"
+      ],
+      "total": "30 min",
+      "image": "placeholder",
+      "cooks": 5,
+      "score": 4.9
+    },
+    {
+      "id": "r-pancakes",
+      "title": "Quick pancakes",
+      "category": "Breakfast",
+      "tags": [
+        "quick"
+      ],
+      "total": "25 min",
+      "image": null,
+      "cooks": 0,
+      "score": null
+    },
+    {
+      "id": "r-ciorba",
+      "title": "Sour belly soup",
+      "category": "Soup",
+      "tags": [
+        "romanian"
+      ],
+      "total": "2 h",
+      "image": null,
+      "cooks": 2,
+      "score": 4.5
+    },
+    {
+      "id": "r-plum",
+      "title": "Plum jam",
+      "category": "Jams",
+      "tags": [
+        "vegetarian"
+      ],
+      "total": "1 h 30 min",
+      "image": "placeholder",
+      "cooks": 1,
+      "score": 4.0
+    }
+  ],
+  "drafts": [
+    {
+      "id": "r-new-1",
+      "title": "Papanasi",
+      "missing": [
+        "1 step"
+      ],
+      "isNew": true,
+      "waitingDays": 2
+    },
+    {
+      "id": "r-cozonac",
+      "title": "Walnut cozonac",
+      "missing": [],
+      "isNew": false,
+      "waitingDays": 1
+    }
+  ],
+  "rediscover": [
+    {
+      "id": "r-plum",
+      "title": "Plum jam",
+      "reason": "Not opened in 4 months"
+    },
+    {
+      "id": "r-pancakes",
+      "title": "Quick pancakes",
+      "reason": "Saved, never cooked"
+    }
+  ]
+}

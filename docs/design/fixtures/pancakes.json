@@ -1,0 +1,48 @@
+{
+  "id": "r-pancakes",
+  "title": "Quick pancakes",
+  "language": "en",
+  "servings": 4,
+  "categoryId": "cat-breakfast",
+  "category": "Breakfast",
+  "tags": ["quick"],
+  "timings": [
+    { "label": "Prep", "minutes": 10 },
+    { "label": "Cook", "minutes": 15 }
+  ],
+  "oven": null,
+  "origin": { "type": "manual" },
+  "cook": { "count": 0, "average": null },
+  "ingredientGroups": [
+    {
+      "name": "Dry",
+      "ingredients": [
+        { "id": "p1", "amount": 200, "unit": "g", "name": "flour" },
+        { "id": "p2", "amount": 2, "unit": "tsp", "name": "baking powder" },
+        { "id": "p3", "amount": 1, "unit": "pinch", "name": "salt", "doesNotScale": true }
+      ]
+    },
+    {
+      "name": "Wet",
+      "ingredients": [
+        { "id": "p4", "amount": 300, "unit": "ml", "name": "milk" },
+        { "id": "p5", "amount": 2, "unit": "pieces", "name": "eggs" },
+        { "id": "p6", "amount": 30, "unit": "g", "name": "butter", "note": { "text": "melted" } }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "ps1",
+      "title": "",
+      "text": "",
+      "uses": [],
+      "steps": [
+        { "id": "pst1", "text": "Whisk the dry ingredients." },
+        { "id": "pst2", "text": "Whisk the milk, eggs and butter, then combine. A few lumps are fine." },
+        { "id": "pst3", "text": "Cook a ladle of batter per pancake in a hot pan, about 2 minutes a side." }
+      ]
+    }
+  ],
+  "images": []
+}

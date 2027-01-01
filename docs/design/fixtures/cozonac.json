@@ -1,0 +1,95 @@
+{
+  "id": "r-cozonac",
+  "title": "Walnut cozonac",
+  "language": "en",
+  "shortDescription": "Sweet braided yeast bread with a walnut and cocoa swirl.",
+  "servings": 12,
+  "categoryId": "cat-holiday",
+  "category": "Cakes & bakes > Holiday",
+  "tags": ["romanian", "yeast", "holiday"],
+  "timings": [
+    { "label": "Prep", "minutes": 40 },
+    { "label": "Rise", "minutes": 150 },
+    { "label": "Bake", "minutes": 50 }
+  ],
+  "oven": { "temperature": 170, "unit": "C", "preheatFirst": true },
+  "origin": { "type": "manual" },
+  "cook": { "count": 3, "average": 4.7 },
+  "note": {
+    "text": "Take the eggs and butter out of the fridge an hour before you start.",
+    "important": true,
+    "doAhead": true
+  },
+  "ingredientGroups": [
+    {
+      "name": "Dry",
+      "ingredients": [
+        { "id": "i1", "amount": 600, "unit": "g", "name": "plain flour", "note": { "text": "sifted" } },
+        { "id": "i2", "amount": 7, "unit": "g", "name": "instant yeast" },
+        { "id": "i3", "amount": 1, "unit": "tsp", "name": "salt" }
+      ]
+    },
+    {
+      "name": "Wet",
+      "ingredients": [
+        { "id": "i4", "amount": 250, "unit": "ml", "name": "milk", "note": { "text": "lukewarm" } },
+        { "id": "i5", "amount": 100, "unit": "g", "name": "butter", "note": { "text": "room temperature" }, "doAhead": true },
+        { "id": "i6", "amount": 3, "unit": "pieces", "name": "eggs", "note": { "text": "room temperature" }, "doAhead": true },
+        { "id": "i7", "amount": 130, "unit": "g", "name": "sugar" },
+        { "id": "i8", "amount": 1, "unit": "tsp", "name": "vanilla extract", "doesNotScale": false }
+      ]
+    },
+    {
+      "name": "Filling",
+      "ingredients": [
+        { "id": "i9", "amount": 300, "unit": "g", "name": "ground walnuts" },
+        { "id": "i10", "amount": 150, "unit": "g", "name": "sugar" },
+        { "id": "i11", "amount": 2, "unit": "tbsp", "name": "cocoa" },
+        { "id": "i12", "amount": 120, "unit": "ml", "name": "hot milk" }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Dough",
+      "text": "Warm kitchen, no draughts.",
+      "uses": ["i1", "i2", "i3", "i4", "i5", "i6", "i7", "i8"],
+      "headerImage": "placeholder",
+      "steps": [
+        { "id": "st1", "text": "Mix the flour, yeast and salt in a large bowl." },
+        { "id": "st2", "text": "Whisk the milk, sugar, eggs and vanilla, then pour into the dry mix." },
+        {
+          "id": "st3",
+          "text": "Knead for 10 minutes, adding the butter a little at a time.",
+          "image": "placeholder",
+          "note": { "text": "The dough should stay soft and slightly sticky. Do not add extra flour.", "important": true, "doAhead": false }
+        },
+        { "id": "st4", "text": "Cover and let it rise until doubled, about 2 and a half hours." }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Filling",
+      "text": "",
+      "uses": ["i9", "i10", "i11", "i12"],
+      "steps": [
+        { "id": "st5", "text": "Stir the walnuts, sugar and cocoa together." },
+        { "id": "st6", "text": "Add the hot milk and stir to a thick paste. Let it cool." }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Shape and bake",
+      "text": "",
+      "uses": [],
+      "steps": [
+        { "id": "st7", "text": "Roll the dough into a rectangle and spread the filling to the edges." },
+        { "id": "st8", "text": "Roll up tightly, cut in half lengthwise, twist the halves together." },
+        { "id": "st9", "text": "Place in a lined loaf tin and rise 30 minutes more." },
+        { "id": "st10", "text": "Bake at 170 C for 50 minutes, covering with foil after 30 if it browns too fast." }
+      ]
+    }
+  ],
+  "images": [{ "role": "main", "print": true, "placement": "header" }]
+}
