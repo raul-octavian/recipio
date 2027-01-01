@@ -9,7 +9,7 @@ Each ticket is one PR: target under 300 lines of handwritten runtime code, hard 
 
 1. 🔍 [foundation-01](foundation-01.md): TypeScript app shell with Vitest and ESLint — [PR #1](https://github.com/raul-octavian/recipio/pull/1)
 2. 🔍 [foundation-02](foundation-02.md): Husky hooks and CI — [PR #2](https://github.com/raul-octavian/recipio/pull/2)
-3. 🔍 [foundation-03](foundation-03.md): Local Supabase with a first RLS test in Vitest
+3. 🔍 [foundation-03](foundation-03.md): Local Supabase with a first RLS test in Vitest — [PR #5](https://github.com/raul-octavian/recipio/pull/5)
 
 ## M0b Delivery pipeline and error tracking
 
