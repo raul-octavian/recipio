@@ -1,10 +1,13 @@
 # Ticket index (in build order)
 
+> Status legend: unmarked = pending · 🚧 in progress · 🔍 in review (PR open) · ✅ merged to main · ⏸️ blocked (reason inline).
+> **Progress:** 0/143 merged · 1 in review · 0 in progress · 0 blocked · 142 pending
+
 Each ticket is one PR: target under 300 lines of handwritten runtime code, hard cap 500 (tests, declarative type/Zod schemas, lockfiles and generated types excluded). Smoke/happy-path tests are written red-first with Vitest; exhaustive edge cases may land in an adjacent follow-up `test:` PR where listed here. Order follows dependencies: every `Depends on` slug appears strictly earlier.
 
 ## M0 Foundations
 
-1. [foundation-01](foundation-01.md): TypeScript app shell with Vitest and ESLint
+1. 🔍 [foundation-01](foundation-01.md): TypeScript app shell with Vitest and ESLint
 2. [foundation-02](foundation-02.md): Husky hooks and CI
 3. [foundation-03](foundation-03.md): Local Supabase with a first RLS test in Vitest
 

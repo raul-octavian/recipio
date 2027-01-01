@@ -10,7 +10,7 @@ A clean clone installs, lints, typechecks and runs Vitest green, with a strict T
 A trivial domain function passes in Vitest (node environment, red then green), and one React component renders in jsdom with React Testing Library.
 
 ## Acceptance criteria
-- [ ] Vite + React + TypeScript (strict) app shell with ESLint configured from day one
+- [x] Vite + React + TypeScript (strict) app shell with ESLint configured from day one
 - [ ] Vitest configured with jsdom and React Testing Library for UI tests (and node environment for pure domain code)
 - [ ] One module reads environment variables so Vitest can mock it (never reading import.meta.env directly in app/domain code)
 - [ ] Scripts: lint, typecheck, test; README lists them
