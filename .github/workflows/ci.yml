@@ -25,6 +25,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Audit npm dependencies (fail on high severity)
+        run: npm audit --audit-level=high
+
       - run: npm run lint
 
       - run: npm run typecheck
