@@ -2,6 +2,7 @@ export type AppEnv = {
   readonly mode: string
   readonly supabaseUrl: string | undefined
   readonly supabaseAnonKey: string | undefined
+  readonly sentryDsn: string | undefined
 }
 
 function optionalValue(value: string | undefined): string | undefined {
@@ -18,5 +19,6 @@ export function getEnv(): AppEnv {
     mode: import.meta.env.MODE,
     supabaseUrl: optionalValue(import.meta.env.VITE_SUPABASE_URL),
     supabaseAnonKey: optionalValue(import.meta.env.VITE_SUPABASE_ANON_KEY),
+    sentryDsn: optionalValue(import.meta.env.SENTRY_DSN),
   }
 }
