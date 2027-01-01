@@ -10,7 +10,7 @@ Tokens exist as one source for colour, type, space and shape, with light and dar
 A Vitest contrast test fails when any text and background token pair is below 4.5 to 1 contrast.
 
 ## Acceptance criteria
-- [ ] Semantic colour tokens as in docs/design/tokens.md
+- [x] Semantic colour tokens as in docs/design/tokens.md
 - [ ] Every text and background pair has contrast of at least 4.5 to 1 in both themes
 - [ ] Bundled fonts so the app works offline
 - [ ] Breakpoints 768 and 1024
