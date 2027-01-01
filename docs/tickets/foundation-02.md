@@ -10,7 +10,7 @@ Bad commits and pushes are blocked locally by Husky, and CI on every PR runs lin
 Config only: prove it by staging a lint error and seeing the Husky pre-commit hook block it, then opening a PR with a failing Vitest test and seeing CI fail.
 
 ## Acceptance criteria
-- [ ] Husky pre-commit runs lint-staged on staged files (and lint passes before commit)
+- [x] Husky pre-commit runs lint-staged on staged files (and lint passes before commit)
 - [ ] Husky pre-push runs lint, typecheck and Vitest unit/component tests
 - [ ] CI workflow runs lint, typecheck and Vitest unit/component tests on every PR only (database tests against local Supabase are added in foundation-03)
 - [ ] Can be scaffolded with the setup-pre-commit skill
