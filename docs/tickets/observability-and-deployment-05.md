@@ -10,7 +10,7 @@ One noisy bug or going offline cannot use up the free Sentry error quota (~5,000
 In Vitest, the 11th identical error in a session is dropped, and a "Failed to fetch" / "NetworkError" error (or any error while offline) is dropped and never sent to Sentry.
 
 ## Acceptance criteria
-- [ ] Per-session cap drops repeated identical errors after the configured limit
+- [x] Per-session cap drops repeated identical errors after the configured limit
 - [ ] Ignore list drops known noise (for example browser extension errors and intentional aborts)
 - [ ] Offline and network connectivity errors ("Failed to fetch", "NetworkError", or when offline) are dropped and never sent to Sentry (verified with a Vitest test)
 - [ ] Errors only: session replay and performance tracing stay disabled to protect the free ~5,000/month quota
