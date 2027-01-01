@@ -10,7 +10,7 @@ Raul wants hands-on DevOps practice and the app needs to be safe to run for real
 - Data: nothing in the product database. Secrets live in `.env.local`, GitHub Actions secrets and Environments, and Supabase function secrets, never in the repo. See the secrets inventory in `docs/runbook.md`.
 
 ## Decisions
-- Sentry free Developer plan: one user and about 5,000 errors a month (checked December 2026, re-check before relying on it). Errors only: no session replay, tracing off, `sendDefaultPii: false`.
+- Sentry free Developer plan: one user and about 5,000 errors a month (checked December 2026, re-check before relying on it). Errors only: no session replay, tracing off, strict `dataCollection` (`userInfo: false`, `cookies: false`, `httpHeaders: false`, `httpBodies: []`, `urlQueryParams: false`, `stackFrameVariables: false`; replaces removed `sendDefaultPii` in Sentry SDK v11).
 - Privacy: no personal data to Sentry. Recipe text, recipe titles in URLs (query strings and paths, so a recipe title in a URL never reaches Sentry) and email addresses are scrubbed in one tested scrubber module, `src/observability/scrub.ts`. Canonical files are `src/observability/sentry.ts`, `src/observability/scrub.ts` and `src/observability/ErrorBoundary.tsx` — never `src/domain/observability/` (the scrubbing is used by browser wiring, so it sits with the observability layer).
 - EU region (Frankfurt) is chosen when the Sentry organisation is created. The organisation, project and DSN, the "new issue" email alert rule, and the `SENTRY_DSN` / `SENTRY_AUTH_TOKEN` secrets are created **by hand** following the checklist in `docs/runbook.md`; the CI ticket assumes they already exist.
 - Protect the quota: a per-session cap on identical errors and an ignore list for known noise. **Offline/network connectivity errors are never sent to Sentry** — they are normal for this PWA and would eat the quota.
@@ -29,7 +29,7 @@ Raul wants hands-on DevOps practice and the app needs to be safe to run for real
 ## Acceptance criteria
 - [ ] With no Sentry DSN configured, the app works and sends nothing.
 - [ ] A deliberate test error in staging appears in Sentry with the release and a readable stack trace.
-- [ ] Events never contain recipe text, recipe titles taken from URLs, or email addresses (tested on the scrubber, with `sendDefaultPii: false`).
+- [ ] Events never contain recipe text, recipe titles taken from URLs, or email addresses (tested on the scrubber, with strict `dataCollection` disabling user info, cookies, headers, bodies, query params and stack-frame variables).
 - [ ] Offline/network connectivity errors are not sent to Sentry.
 - [ ] A merge to main deploys staging with no manual step and a post-deploy smoke test passes; production needs approval.
 - [ ] A migration that fails stops the pipeline before the app is deployed, and a migration containing `DROP COLUMN`/`DROP TABLE` without `-- approved-destructive` fails CI.

@@ -9,11 +9,17 @@ const { getEnvMock } = vi.hoisted(() => ({ getEnvMock: vi.fn<() => AppEnv>() }))
 // App must read its environment through src/env.ts, so mocking that module drives what it renders.
 vi.mock('../env', () => ({ getEnv: getEnvMock }))
 
-const unconfiguredEnv: AppEnv = { mode: 'test', supabaseUrl: undefined, supabaseAnonKey: undefined }
+const unconfiguredEnv: AppEnv = {
+  mode: 'test',
+  supabaseUrl: undefined,
+  supabaseAnonKey: undefined,
+  sentryDsn: undefined,
+}
 const configuredEnv: AppEnv = {
   mode: 'test',
   supabaseUrl: 'https://example.supabase.co',
   supabaseAnonKey: 'anon-key',
+  sentryDsn: undefined,
 }
 
 describe('App', () => {

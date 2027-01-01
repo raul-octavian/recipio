@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  // Same exposure as vite.config.ts: only the DSN reaches import.meta.env, never SENTRY_AUTH_TOKEN.
+  envPrefix: ['VITE_', 'SENTRY_DSN'],
   test: {
     globals: false,
     projects: [
@@ -20,7 +22,7 @@ export default defineConfig({
           name: 'ui',
           environment: 'jsdom',
           setupFiles: ['./src/test/setup.ts'],
-          include: ['src/**/*.test.tsx', 'src/app/**/*.test.ts'],
+          include: ['src/**/*.test.tsx', 'src/app/**/*.test.ts', 'src/observability/**/*.test.ts'],
         },
       },
     ],

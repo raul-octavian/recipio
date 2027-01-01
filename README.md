@@ -13,7 +13,9 @@ Recipio is a phone-first recipe PWA to store, view, scale and print recipes. Bui
 npm install
 ```
 
-Environment values are read in one place, `src/env.ts` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). A `.env.local` is optional: the app and the tests run without one.
+Environment values are read in one place, `src/env.ts` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and the optional `SENTRY_DSN`). A `.env.local` is optional: the app and the tests run without one.
+
+`SENTRY_DSN` is optional. When it is unset, Sentry is never initialised and nothing is sent; when set, Sentry runs errors-only with strict `dataCollection` limits and error events are scrubbed of emails, recipe text and recipe titles in URLs before they leave the browser. `SENTRY_AUTH_TOKEN` is CI-only (source-map upload): it is never read by the app and never exposed to the browser bundle.
 
 ## Scripts
 
@@ -32,7 +34,8 @@ Husky runs **lint-staged (ESLint on staged JS/TS files) and a full lint** on eve
 ## Layout
 
 - `src/domain/` — pure TypeScript domain logic. No React, no DOM, no browser storage, no Supabase.
-- `src/app/` — React components and app-layer orchestration.
+- `src/app/` - React components and app-layer orchestration.
+- `src/observability/` - Sentry wrapper (`sentry.ts`) and the pure privacy scrubber (`scrub.ts`).
 - `src/strings/en.ts` — every UI string in English.
 - `src/env.ts` — the only module that reads `import.meta.env`.
 - `src/test/setup.ts` — Vitest UI test setup (jest-dom matchers, cleanup).

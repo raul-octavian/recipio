@@ -62,12 +62,14 @@ Do this by hand once, **before** `observability-and-deployment-02` is run, becau
 1. Sign up at sentry.io on the **free Developer plan** (one user, about 5,000 errors a month).
 2. At organisation creation, choose the **EU data region (Frankfurt)**. The region is fixed when the organisation is created and cannot be changed later — confirm it on the sign-up screen before finishing.
 3. Create the organisation, then **create the project** by hand in the dashboard: platform **React**, name `recipio`. Repeat for a second project `recipio-functions` when Edge Functions start reporting (M5).
-4. Copy the **DSN** from Project → Settings → Client Keys (DSN). Store it as `SENTRY_DSN` in GitHub Actions environment secrets for staging and production, and in `.env.local` for local staging checks.
+4. Copy the **DSN** from Project → Settings → Client Keys (DSN). Confirm its ingest host is **`*.ingest.de.sentry.io`** (EU — not US `o*.ingest.sentry.io`); events for an EU org must never be sent to US ingest. Store it as `SENTRY_DSN` in GitHub Actions environment secrets for staging and production, and in `.env.local` for local staging checks (`src/env.ts` reads `SENTRY_DSN` via Vite `envPrefix`; never add `SENTRY_` to `envPrefix` because that would bundle `SENTRY_AUTH_TOKEN`).
 5. Create an **auth token** with the `project:releases` and `org:read` scopes (Settings → Auth Tokens). Store it as `SENTRY_AUTH_TOKEN` in GitHub Actions secrets. It is used only by CI to upload source maps and create releases, and must never be exposed to the browser bundle.
 6. Note the organisation slug and project slug; store them as `SENTRY_ORG` and `SENTRY_PROJECT`.
 7. Create the **"new issue" email alert** by hand: Project → Alerts → Create Alert → Issues → "Send an email for each new issue" to the owner's address. The free Developer plan includes email alerts. Trigger a deliberate test error on staging once and confirm the email arrives.
-8. Check the project's data retention window on the free plan at sign-up (reported as short, around 15 days in 2026 comparisons) and write the actual value here.
-9. The app itself must run with **no DSN configured** and send nothing; that is covered by tests in `observability-and-deployment-01`.
+8. Confirm **server-side Data Scrubbing** stays enabled as a backstop (Project → Settings → Security & Privacy / Data Scrubbing — label varies): leave Sentry's default PII and credential scrubbing rules on. Client-side `dataCollection` limits and `src/observability/scrub.ts` run first, but server-side rules are the second layer (per Sentry `data-scrubbing` guidance).
+9. Check the project's data retention window on the free plan at sign-up (reported as short, around 15 days in 2026 comparisons) and write the actual value here.
+10. The app itself must run with **no DSN configured** and send nothing; that is covered by tests in `observability-and-deployment-01`.
+11. Optional agent verification via **Sentry MCP** (for end-to-end issue confirmation from a coding agent instead of reading the dashboard by hand): add remote MCP URL `https://mcp.sentry.dev/mcp/<orgSlug>/recipio` (or `https://mcp.sentry.dev/mcp` unscoped) to the user's OpenCode MCP config, run `opencode mcp auth sentry` to authorise with OAuth in the browser, then **restart OpenCode** so the MCP tools register. MCP uses OAuth only — never put `SENTRY_AUTH_TOKEN` in MCP config.
 
 ## 5. Cloudflare Workers static assets (app hosting)
 1. Create a Cloudflare account (free plan) and note the **Account ID**.
