@@ -25,7 +25,7 @@ Each ticket is one PR: target under 300 lines of handwritten runtime code, hard 
 ## M0c Design system and app shell
 
 12. 🚧 [design-system-and-app-shell-01](design-system-and-app-shell-01.md): Mock-ups for the key screens and look-and-feel decision
-13. 🔍 [design-system-and-app-shell-02](design-system-and-app-shell-02.md): Design tokens and Tailwind theme, light and dark
+13. 🔍 [design-system-and-app-shell-02](design-system-and-app-shell-02.md): Design tokens and Tailwind theme, light and dark — [PR #11](https://github.com/raul-octavian/recipio/pull/11)
 14. [design-system-and-app-shell-06](design-system-and-app-shell-06.md): Storybook and the component registry check
 15. [design-system-and-app-shell-03](design-system-and-app-shell-03.md): shadcn/ui setup and primitives: Button, Input, Textarea, Label
 16. [design-system-and-app-shell-16](design-system-and-app-shell-16.md): Form primitives: Select, Checkbox and Switch
