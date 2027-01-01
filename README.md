@@ -25,6 +25,10 @@ Environment values are read in one place, `src/env.ts` (`VITE_SUPABASE_URL`, `VI
 | `npm run typecheck` | `tsc --noEmit` in strict mode |
 | `npm test` | Vitest run: `domain` project (node) and `ui` project (jsdom) |
 
+## Development hooks and CI
+
+Husky runs **lint-staged (ESLint on staged JS/TS files) and a full lint** on every `git commit` (pre-commit), and **lint, typecheck and unit/component tests** on every `git push` (pre-push). GitHub Actions CI runs the same `lint`, `typecheck` and `npm test` on every pull request.
+
 ## Layout
 
 - `src/domain/` — pure TypeScript domain logic. No React, no DOM, no browser storage, no Supabase.
